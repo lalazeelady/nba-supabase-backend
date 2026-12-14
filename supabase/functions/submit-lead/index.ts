@@ -293,6 +293,7 @@ function validateEmail(raw: string): "invalid_email" | null {
   if (trimmed.includes("..")) return "invalid_email";
   if (trimmed.includes(".@")) return "invalid_email";
   if (trimmed.includes("@.")) return "invalid_email";
+  if (trimmed.startsWith(".")) return "invalid_email";
   return null;
 }
 
