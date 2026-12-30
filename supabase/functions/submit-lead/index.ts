@@ -173,6 +173,9 @@ async function postToCaliber(args: {
       // dropped in the funnel. Falls back to the short funnel id for pages cached from
       // before the funnel sent landing_url.
       landing_page: clip(args.payload.landing_url, 2048) ?? (args.payload.landing_page || undefined),
+      // landing_page_id = short fixed id per funnel page (nba-info-02, nba-info-03, ...),
+      // so results compare by page and A/B variant without parsing the full URL above.
+      landing_page_id: clip(args.payload.landing_page_id, 100) ?? undefined,
       // Publisher / sub-publisher, mirroring what CallTools gets as `pubid`.
       publisher: args.payload.publisher || undefined,
       click_timestamp: args.payload.click_timestamp || undefined,
@@ -338,6 +341,7 @@ interface LeadPayload {
   utm_term?: string;
   lead_source?: string;   // explicit source override (funnel-supplied, later)
   landing_page?: string;  // landing-page id: apply1 / apply2 / info01 / ... (funnel-supplied, later)
+  landing_page_id?: string;  // short fixed funnel page id: nba-info-02 / nba-info-fb01 / ... (Caliber only)
   // Ad-platform ValueTrack ids, captured from the landing URL (Caliber, 2026-10-02).
   gcid?: string;   // Google campaign id
   gagid?: string;  // Google ad group id
